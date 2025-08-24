@@ -1,0 +1,56 @@
+# Example data
+x <- c(1, 2, 3, 4, 5)
+y <- c(2, 4, 6, 8, 10)
+
+# Calculate correlation coefficient
+correlation_coefficient <- cor(x, y)
+
+# Print correlation coefficient
+print(correlation_coefficient)
+
+
+# Example data with negative correlation
+x <- c(1, 2, 3, 4, 5)
+y <- c(5, 4, 3, 2, 1)
+
+# Calculate correlation coefficient
+correlation_coefficient <- cor(x, y)
+
+# Print correlation coefficient
+print(correlation_coefficient)
+
+#Corelation
+data(iris)
+head(iris)   # View the first few rows of the dataset
+summary(iris)   # Get summary statistics of the dataset
+# Calculate correlation matrix
+cor_matrix <- cor(iris[, 1:4])   # Considering only numerical variables (columns 1 to 4)
+# Print correlation matrix
+print(cor_matrix)
+
+
+Polynomial Regression 
+library("ggplot2")  # for data visualization
+
+# Example data
+x <- c(1, 2, 3, 4, 5)
+y <- c(2.5, 3.5, 6.0, 8.5, 10.5)
+
+# Plotting the data
+ggplot(data.frame(x = x, y = y), aes(x, y)) +
+  geom_point() +
+  labs(x = "x", y = "y", title = "Scatterplot of Data")
+
+# Fit polynomial regression model (e.g., quadratic)
+model <- lm(y ~ poly(x, degree = 2), data = data.frame(x = x, y = y))
+
+
+# Generate predictions for plotting
+new_x <- seq(min(x), max(x), length.out = 100)
+predictions <- predict(model, newdata = data.frame(x = new_x))
+
+# Plotting the original data and polynomial regression curve
+ggplot(data.frame(x = x, y = y), aes(x, y)) +
+  geom_point() +
+  geom_line(data = data.frame(x = new_x, y = predictions), aes(x, y), color = "red") +
+  labs(x = "x", y = "y", title = "Polynomial Regression (Quadratic)")

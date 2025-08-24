@@ -1,0 +1,28 @@
+{
+    "id": "A2FC4B02",
+    "path": null,
+    "project_path": null,
+    "type": "object_explorer",
+    "hash": "0",
+    "contents": "",
+    "dirty": false,
+    "created": 1714472120435.0,
+    "source_on_save": false,
+    "relative_order": 5,
+    "properties": {
+        "id": "3e6f2b8aae3b449cbb996c108b7f8bac",
+        "name": "model",
+        "title": "model",
+        "language": "R",
+        "source_window_id": "",
+        "Source": "Source"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1418399600848,
+    "encoding": "",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1714472120435,
+    "read_only": false,
+    "read_only_alternatives": []
+}

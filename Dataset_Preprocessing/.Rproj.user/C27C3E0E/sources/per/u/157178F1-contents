@@ -1,0 +1,32 @@
+#Corelation
+data("mtcars")
+head(mtcars)  
+summary(mtcars)
+
+# Calculate correlation matrix
+cor_matrix <- cor(mtcars[, 1:6])
+
+# Print correlation matrix
+print(cor_matrix)
+
+
+#Regression
+library("ggplot2") 
+
+ggplot(data.frame(x = mtcars$mpg, y = mtcars$wt), aes(x, y)) +
+  geom_point() +
+  labs(x = "x", y = "y", title = "Scatterplot of Data")
+
+# Fit a linear regression model to predict mpg based on weight
+model <- lm(mpg ~ wt, data = mtcars)
+
+predicted_values <- predict(model)
+
+plot_data <- data.frame(
+  Actual = mtcars$mpg,
+  Predicted = predicted_values
+)
+
+ggplot(plot_data, aes(x = Predicted, y = Actual)) +
+  geom_point() +
+  geom_abline(intercept = 0, slope = 1, color = "green")
